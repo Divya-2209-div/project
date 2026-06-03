@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Centralized student platform to discover campus events, RSVP, and find event buddies.">
+  <title>Event Buddy Finder | Discover College Events</title>
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Background Decorative Glowing Blobs -->
+  <div class="glow-blob glow-blob-1"></div>
+  <div class="glow-blob glow-blob-2"></div>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="#home" class="logo" id="nav-logo">
+        <i class="fa-solid fa-people-group"></i>
+        <span>Event<span style="color: var(--primary)">Buddy</span></span>
+      </a>
+      
+      <!-- Mobile Toggle Button -->
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation Menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <!-- Nav Links -->
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" class="nav-link active" data-target="view-home"><i class="fa-solid fa-house"></i> Home</a></li>
+        <li><a href="#events" class="nav-link" data-target="view-events"><i class="fa-solid fa-calendar-days"></i> Events</a></li>
+        <li><a href="#add-event" class="nav-link" data-target="view-add-event"><i class="fa-solid fa-circle-plus"></i> Add Event</a></li>
+        <li><a href="#my-rsvps" class="nav-link" data-target="view-my-rsvps"><i class="fa-solid fa-bookmark"></i> My RSVPs</a></li>
+        <li>
+          <div class="user-badge" id="user-profile-badge">
+            <div class="avatar-circle" id="user-avatar" style="background-color: var(--secondary)">G</div>
+            <span class="user-name-display" id="user-name-text">Guest</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Main View Container -->
+  <main>
+    
+    <!-- 1. Home / Landing Page View -->
+    <section id="view-home" class="view-section active">
+      <div class="hero">
+        <div class="hero-subtitle">Connect & Discover</div>
+        <h1 class="hero-title">Find Your Next Adventure. <span class="gradient-text">Never Go Alone.</span></h1>
+        <p class="hero-desc">Discover campus happenings, RSVP, and connect with other students attending. Turn solo events into group experiences instantly.</p>
+        <div class="hero-ctas">
+          <a href="#events" class="btn btn-primary" id="hero-explore-btn">
+            <i class="fa-solid fa-compass"></i> Explore Events
+          </a>
+          <a href="#add-event" class="btn btn-secondary" id="hero-create-btn">
+            <i class="fa-solid fa-plus"></i> Host an Event
+          </a>
+        </div>
+      </div>
+
+      <!-- Feature Teasers / Quick Stats -->
+      <div class="feed-layout" style="margin-top: 3rem;">
+        <!-- Top Trending Events (Featured) -->
+        <div class="events-section">
+          <div class="section-title-bar">
+            <h2 class="section-title">Trending Now</h2>
+          </div>
+          <div class="events-grid" id="trending-grid">
+            <!-- Dynamically populated via JS -->
+          </div>
+        </div>
+
+        <!-- Sidebar Quick Info -->
+        <div class="trending-sidebar">
+          <div class="sidebar-card">
+            <h3 class="sidebar-title"><i class="fa-solid fa-circle-info"></i> How it works</h3>
+            <ul style="list-style: none; display: flex; flex-direction: column; gap: 1rem; font-size: 0.9rem; color: var(--text-muted);">
+              <li>
+                <strong style="color: var(--text-main);"><i class="fa-solid fa-magnifying-glass" style="color: var(--secondary); margin-right: 5px;"></i> Find Events:</strong>
+                Browse academic, sports, technical, and cultural activities.
+              </li>
+              <li>
+                <strong style="color: var(--text-main);"><i class="fa-solid fa-check-double" style="color: var(--success); margin-right: 5px;"></i> RSVP & Meet:</strong>
+                Register to go. See others who are going to coordinate rides or seating.
+              </li>
+              <li>
+                <strong style="color: var(--text-main);"><i class="fa-solid fa-bullhorn" style="color: var(--primary); margin-right: 5px;"></i> Host Yours:</strong>
+                Spread the word about your club, study group, or party.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Events Feed View -->
+    <section id="view-events" class="view-section">
+      <div class="section-title-bar">
+        <h2 class="section-title">Campus Events</h2>
+      </div>
+
+      <!-- Search & Filters -->
+      <div class="search-filter-panel">
+        <div class="search-row">
+          <div class="search-input-wrapper">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="search-bar" class="search-input" placeholder="Search events by title or keyword...">
+          </div>
+          <label class="filter-checkbox-label">
+            <input type="checkbox" id="upcoming-filter" checked>
+            <span>Upcoming Events Only</span>
+          </label>
+        </div>
+        
+        <div class="category-row">
+          <span class="filter-label">Categories:</span>
+          <button class="category-pill active" data-category="All">All</button>
+          <button class="category-pill" data-category="Technical">Technical</button>
+          <button class="category-pill" data-category="Cultural">Cultural</button>
+          <button class="category-pill" data-category="Sports">Sports</button>
+          <button class="category-pill" data-category="Academic">Academic</button>
+          <button class="category-pill" data-category="Other">Other</button>
+        </div>
+      </div>
+
+      <!-- Feed Grid -->
+      <div class="feed-layout">
+        <div class="events-section">
+          <div class="events-grid" id="events-feed-grid">
+            <!-- Dynamically populated via JS -->
+          </div>
+        </div>
+
+        <!-- Sidebar popular events list -->
+        <div class="trending-sidebar">
+          <div class="sidebar-card">
+            <h3 class="sidebar-title"><i class="fa-solid fa-fire"></i> Most Popular</h3>
+            <div class="trending-list" id="popular-sidebar-list">
+              <!-- Dynamically populated via JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Add Event Page View -->
+    <section id="view-add-event" class="view-section">
+      <div class="section-title-bar">
+        <h2 class="section-title">Host New Event</h2>
+      </div>
+
+      <div class="form-container">
+        <form id="add-event-form" class="event-form">
+          <div class="form-group">
+            <label for="event-title">Event Title <span style="color: var(--danger)">*</span></label>
+            <input type="text" id="event-title" class="form-input" placeholder="e.g. ACM Web Development Workshop" required max="100">
+          </div>
+
+          <div class="form-group-row">
+            <div class="form-group">
+              <label for="event-date">Date <span style="color: var(--danger)">*</span></label>
+              <input type="date" id="event-date" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label for="event-category">Category <span style="color: var(--danger)">*</span></label>
+              <select id="event-category" class="form-select" required>
+                <option value="" disabled selected>Select Category</option>
+                <option value="Technical">Technical</option>
+                <option value="Cultural">Cultural</option>
+                <option value="Sports">Sports</option>
+                <option value="Academic">Academic</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="event-venue">Venue <span style="color: var(--danger)">*</span></label>
+            <input type="text" id="event-venue" class="form-input" placeholder="e.g. Auditorium Room 102 or Sports Complex" required max="150">
+          </div>
+
+          <div class="form-group">
+            <label for="event-description">Event Description <span style="color: var(--danger)">*</span></label>
+            <textarea id="event-description" class="form-textarea" placeholder="Explain what the event is, schedule, prizes, food, or what attendees should bring..." required max="1000"></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" id="form-cancel-btn">Cancel</button>
+            <button type="submit" class="btn btn-primary">
+              <i class="fa-solid fa-circle-check"></i> Create Event
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 4. My RSVPs Page View -->
+    <section id="view-my-rsvps" class="view-section">
+      <div class="section-title-bar">
+        <h2 class="section-title">My RSVPs</h2>
+      </div>
+      <div class="my-rsvps-wrapper">
+        <div class="events-grid" id="my-rsvps-grid">
+          <!-- Dynamically populated via JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- --- MODALS --- -->
+
+  <!-- Identity Prompt Modal (Registers User Profile Name/Avatar Color) -->
+  <div class="modal-overlay" id="identity-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Create Profile</h3>
+        <button class="modal-close-btn" id="identity-close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <p class="identity-modal-desc">To RSVP and see classmates, enter your name and select your avatar color badge!</p>
+        
+        <form id="identity-form" class="event-form">
+          <div class="form-group">
+            <label for="identity-name">Full Name <span style="color: var(--danger)">*</span></label>
+            <input type="text" id="identity-name" class="form-input" placeholder="e.g. Jane Doe" required maxlength="30">
+          </div>
+
+          <div class="form-group">
+            <span class="avatar-selector-label">Pick Avatar Color</span>
+            <div class="avatar-color-options" id="avatar-color-selector">
+              <div class="color-option selected" data-color="#8b5cf6" style="background-color: #8b5cf6;"></div>
+              <div class="color-option" data-color="#06b6d4" style="background-color: #06b6d4;"></div>
+              <div class="color-option" data-color="#ec4899" style="background-color: #ec4899;"></div>
+              <div class="color-option" data-color="#f59e0b" style="background-color: #f59e0b;"></div>
+              <div class="color-option" data-color="#10b981" style="background-color: #10b981;"></div>
+              <div class="color-option" data-color="#3b82f6" style="background-color: #3b82f6;"></div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%;">
+            Save Profile & Continue
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Attendees List Modal ("Who's Going?" Details) -->
+  <div class="modal-overlay" id="attendees-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Attendees going</h3>
+        <button class="modal-close-btn" id="attendees-close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="attendees-list" id="modal-attendees-list">
+          <!-- Dynamically populated via JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification System -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Script Declarations -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
